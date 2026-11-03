@@ -1,7 +1,7 @@
-# SheSafe - Women's Safety App for Apple Watch
+# SheSafe: Women's Safety App for Apple Watch
 
 > "I've had this idea since I was young. Women deserve a way to call for help without anyone noticing."
-> - Sai Praneeth Medisetti, Creator
+> Sai Praneeth Medisetti, Creator
 
 ---
 
@@ -9,35 +9,35 @@
 
 From a young age, I always thought about women's safety. In a dangerous moment, reaching for a phone, unlocking it, finding an app, and pressing a button takes too long. Too many steps. Too much visibility.
 
-That one thought stayed with me for years: what if help was just three presses away?
+That one thought stayed with me for years: what if help was just a quick flick of the wrist away?
 
-When AI tools became powerful enough to help me bring ideas to life, I finally built it. I worked with Claude AI (by Anthropic) to develop SheSafe, my first Apple Watch app. The idea, the concept, and the purpose are entirely mine. Claude helped me write the Swift code and structure the project.
+When AI tools became powerful enough to help me bring ideas to life, I finally built it. I worked with Claude (by Anthropic) to develop SheSafe, my first Apple Watch app. The idea, the concept, and the interaction design are mine. Claude helped me write the Swift code and structure the project.
 
-SheSafe is currently in its early stage but it works, it runs on Apple Watch, and the core SOS feature is fully functional. This is just the beginning.
+SheSafe is at an early stage. This is just the beginning.
 
 ---
 
 ## What SheSafe Does
 
-SheSafe is a watchOS safety app built for women. In any dangerous situation, without taking out your phone and without looking at your wrist, you press the Digital Crown 3 times.
+In a dangerous situation, without taking out your phone and without looking at your wrist, you give the Digital Crown three quick flicks.
 
-That's it.
+The watch taps your wrist on each flick, starts a 5-second silent countdown, and then calls your emergency contact. If it was a false alarm, one tap cancels it.
 
-The watch vibrates, starts a 5-second silent countdown, and then automatically calls your emergency contact. If it was a false alarm, one tap cancels it.
+No unlocking. No searching. No typing.
 
-No unlocking. No searching. No typing. Just three presses.
+**Why flicks and not presses?** watchOS does not let third-party apps detect presses of the Digital Crown. SheSafe instead listens for short, quick turns of the crown and counts each one as an input. Three inputs within 2 seconds trigger the SOS.
 
 ---
 
 ## Features
 
-- Triple Crown Press Detection - press the Digital Crown 3 times within 2 seconds to trigger SOS
-- Haptic Feedback - the watch buzzes on each press so you know it registered
-- 5-Second Countdown - time to cancel if it was accidental
-- Auto Emergency Call - calls your saved contact via the watch phone capability
-- One-Tap Cancel - safely abort at any point during countdown
-- Emergency Contact Storage - saves name and number locally on the watch
-- 4 Animated Screens - Idle, Countdown, Calling, and Cancelled states with smooth transitions
+- **Triple crown-flick detection:** three quick crown flicks within 2 seconds trigger SOS
+- **Haptic feedback:** the watch taps your wrist on each flick so you know it registered
+- **5-second countdown:** time to cancel if it was accidental
+- **Auto emergency call:** calls your saved contact using the watch's phone capability
+- **One-tap cancel:** abort at any point during the countdown
+- **Emergency contact storage:** saves a name and number locally on the watch
+- **Four screens:** Idle, Countdown, Calling, and Cancelled, with animated transitions
 
 ---
 
@@ -46,13 +46,12 @@ No unlocking. No searching. No typing. Just three presses.
 | Technology | Usage |
 |------------|-------|
 | Swift | Core programming language |
-| SwiftUI | All UI screens and animations |
+| SwiftUI | All screens and animations |
 | watchOS 10+ | Target platform |
-| WKCrownDelegate | Digital Crown interaction detection |
-| WKInterfaceDevice | Haptic feedback control |
-| WKExtension | Emergency call via tel:// URL scheme |
+| WKCrownDelegate | Digital Crown rotation detection |
+| WKInterfaceDevice | Haptic feedback |
+| WKExtension | Emergency call via the tel:// URL scheme |
 | UserDefaults | Local emergency contact storage |
-| XCTest | 28 automated unit and UI tests |
 
 ---
 
@@ -61,14 +60,12 @@ No unlocking. No searching. No typing. Just three presses.
 ```
 SheSafe/
 ├── SheSafe Watch App/
-│   ├── SheSafeApp.swift          # App entry point + WKApplicationDelegate
-│   ├── ContentView.swift         # All 4 screens (Idle, Countdown, Calling, Cancelled)
-│   ├── EmergencyManager.swift    # SOS logic, countdown timer, contact storage
-│   └── CrownPressDetector.swift  # Triple crown press detection (WKCrownDelegate)
-├── SheSafeTests/
-│   └── SheSafeTests.swift        # 24 unit tests for EmergencyManager + CrownPressDetector
-└── SheSafeUITests/
-    └── SheSafeUITests.swift      # UI tests for all app screens
+│   ├── SheSafeApp.swift             # App entry point
+│   ├── ContentView.swift            # The 4 screens (Idle, Countdown, Calling, Cancelled)
+│   ├── EmergencyManager.swift       # SOS logic, countdown timer, contact storage
+│   └── CrownPressDetector.swift     # Triple crown-flick detection (WKCrownDelegate)
+├── SheSafe Watch AppTests/          # Unit test target (starter tests)
+└── SheSafe Watch AppUITests/        # UI test target (starter tests)
 ```
 
 ---
@@ -78,7 +75,7 @@ SheSafe/
 ### Requirements
 - Mac with macOS 13 (Ventura) or later
 - Xcode 15 or later
-- Apple Watch (Series 4+) running watchOS 10+ or the Xcode Watch Simulator
+- Apple Watch (Series 4 or later) running watchOS 10+, or the Xcode Watch Simulator
 
 ### Steps
 
@@ -91,71 +88,61 @@ cd SheSafe_WatchOS
 open SheSafe.xcodeproj
 ```
 
-3. Select your target device (Watch Simulator or paired Apple Watch)
+3. Select your target device (Watch Simulator or a paired Apple Watch)
 4. Press Cmd + R to build and run
-5. To run tests: press Cmd + U
 
-Note: The actual phone call only works on a real Apple Watch, not the simulator. All screens and animations work in the simulator.
+Note: the phone call only works on a real Apple Watch, not in the simulator. All screens and animations work in the simulator.
 
 ---
 
 ## Testing
 
-SheSafe has 28 automated tests covering all core features:
+The project includes Xcode's unit and UI test targets with starter tests. Writing full tests is on the roadmap, covering:
 
-| Test Suite | Tests | What It Covers |
-|------------|-------|----------------|
-| EmergencyManagerTests | 12 | Countdown logic, contact saving, state transitions |
-| CrownPressDetectorTests | 12 | Triple press detection, timeout window, press counting |
-| IntegrationTests | 4 | Full SOS flow end-to-end |
-| UITests | 10 | Screen rendering, button interactions, app stability |
+- Flick counting and the 2-second window in `CrownPressDetector`
+- Countdown, cancel, and contact storage in `EmergencyManager`
+- The full SOS flow from first flick to call
+- Accidental triggers: how often normal crown scrolling sets off an SOS
 
-Run all tests with Cmd + U in Xcode.
+Run the existing tests with Cmd + U in Xcode.
 
 ---
 
-## Roadmap - Future Plans
+## Roadmap
 
-This is an early stage project. Here is what I want to build next:
-
-- [ ] Live GPS Location Sharing - automatically send location to emergency contact via SMS
-- [ ] Loud Alarm Mode - optional siren sound when SOS triggers
-- [ ] Multiple Emergency Contacts - call a priority list, not just one number
-- [ ] Shake Detection - alternative trigger for users who cannot press crown
-- [ ] Apple Watch Complication - always visible shield icon on watch face
-- [ ] iOS Companion App - manage contacts and settings from iPhone
-- [ ] App Store Release - submit to Apple Watch App Store
+- [ ] Full automated test suite (see Testing)
+- [ ] Live GPS location sharing with the emergency contact
+- [ ] Loud alarm mode: optional siren when SOS triggers
+- [ ] Multiple emergency contacts called in priority order
+- [ ] Shake detection as an alternative trigger for users who cannot use the crown
+- [ ] Apple Watch complication: a shield icon on the watch face
+- [ ] iOS companion app to manage contacts and settings
+- [ ] App Store release
 
 ---
 
 ## Built With AI Assistance
 
-This project was conceptualized, designed, and directed by me, Sai Praneeth Medisetti. I have had the idea of a women's safety wearable feature since I was young, and this is my first step toward building it.
+SheSafe was conceived, designed, and directed by me, Sai Praneeth Medisetti. The Swift and SwiftUI code was developed with help from Claude by Anthropic, while I was learning watchOS development.
 
-The Swift and SwiftUI code was developed with the help of Claude AI by Anthropic. Using AI as a development partner allowed me to bring this idea to life even as someone learning iOS and watchOS development. I believe this is the future of building - having an idea that matters, and using the best tools available to make it real.
-
-Idea and Concept: Sai Praneeth Medisetti
-Code: AI-assisted development using Claude by Anthropic
-Purpose: Make women safer, one wrist tap at a time
+- **Idea, concept, and interaction design:** Sai Praneeth Medisetti
+- **Code:** AI-assisted development using Claude by Anthropic
+- **Purpose:** make women safer, one flick of the wrist at a time
 
 ---
 
 ## License
 
-MIT License - free to use, learn from, and build on.
+MIT License: free to use, learn from, and build on.
 
 ---
 
 ## Acknowledgements
 
-- Anthropic and Claude AI for helping me write the Swift code and structure this project
-- Apple for watchOS and the WKCrownDelegate API that makes this feature possible
+- Anthropic and Claude for helping me write the Swift code and structure this project
+- Apple for watchOS and the WKCrownDelegate API
 - Every woman who deserves to feel safer
 
 ---
 
-Made with love and a purpose
-
-SheSafe - Because safety should not require looking at your phone.
-
-Star this repo if you think this idea matters!
+SheSafe: because safety should not require looking at your phone.
